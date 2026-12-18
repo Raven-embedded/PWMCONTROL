@@ -60,8 +60,8 @@ all: main-build
 main-build: pwmkhuenguyen.elf secondary-outputs
 
 # Tool invocations
-pwmkhuenguyen.elf pwmkhuenguyen.map: $(OBJS) $(USER_OBJS) D:\stm32\pwmkhuenguyen\STM32F103C8TX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "pwmkhuenguyen.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m3 -T"D:\stm32\pwmkhuenguyen\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="pwmkhuenguyen.map" -Wl,--gc-sections -static -z noexecstack --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+pwmkhuenguyen.elf pwmkhuenguyen.map: $(OBJS) $(USER_OBJS) D:\FILECODESTM32\pwmkhuenguyen\STM32F103C8TX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "pwmkhuenguyen.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m3 -T"D:\FILECODESTM32\pwmkhuenguyen\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="pwmkhuenguyen.map" -Wl,--gc-sections -static -z noexecstack --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

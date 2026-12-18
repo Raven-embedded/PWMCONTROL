@@ -38,9 +38,6 @@ void PWM_init(void)
     TIM1->CCER |=  TIM_CCER_CC1E;
 
     /* 6. Do rong xung ban dau = 1500 us (giua hanh trinh) */
-    TIM1->CCR1 = 1500;
-
-    /* 7. Bat preload cho ARR */
     TIM1->CR1 |= TIM_CR1_ARPE;
 
     /* 8. TIM1 la timer nang cao: PHAI bat MOE thi chan moi xuat xung */
@@ -55,8 +52,12 @@ void PWM_init(void)
 
 void PWM_setPulse(uint16_t us)
 {
-    if (us < SERVO_MIN_US) us = SERVO_MIN_US;
-    if (us > SERVO_MAX_US) us = SERVO_MAX_US;
+    if (us < SERVO_MIN_US){
+    	us = SERVO_MIN_US;
+    }
+    if (us > SERVO_MAX_US){
+    	us = SERVO_MAX_US;
+    }
     TIM1->CCR1 = us;   /* co preload: co hieu luc tu chu ky ke tiep */
 }
 
